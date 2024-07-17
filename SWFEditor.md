@@ -2,14 +2,14 @@ class SWFEditor
 
 # i/o
  * function [[SWFEditor.input input]](string $swddata)
- * function [[SWFEditor.output output]]()
+ * function [[SWFEditor.input output]] ()
 
 # dump 
- * function [[SWFEditor.swfInfo swfInfo]]()
- * function [[SWFEditor.getTagList getTagList]]()
+ * function [[SWFEditor.swfInfo swfInfo]] ()
+ * function [[SWFEditor.getTagList getTagList]] ()
  * function [[SWFEditor.getTagDetail getTagDetail]](int $seqno)
 # header
- * function [[SWFEditor.getHeaderInfo getHeaderInfo]]()
+ * function [[SWFEditor.getHeaderInfo getHeaderInfo]] ()
  * function [[SWFEditor.setHeaderInfo setHeaderInfo]](mixed $header_info)
 
 # tag
@@ -56,21 +56,21 @@ class SWFEditor
 
 # misc
  * function [[SWFEditor.setCompressLevel setCompressLevel]](integer $level)
- * function [[SWFEditor.purgeUselessContents purgeUselessContents]]()
- * function [[SWFEditor.rebuild rebuild]]()
+ * function [[SWFEditor.purgeUselessContents purgeUselessContents]] ()
+ * function [[SWFEditor.rebuild rebuild]] ()
 
 class SWFEditor
 
 # i/o
  * function [[SWFEditor.input input]](string $swddata)
- * function [[SWFEditor.output output]]()
+ * function [[SWFEditor.output output]] ()
 
 # dump 
- * function [[SWFEditor.swfInfo swfInfo]]()
- * function [[SWFEditor.getTagList getTagList]]()
+ * function [[SWFEditor.swfInfo swfInfo]] ()
+ * function [[SWFEditor.getTagList getTagList]] ()
  * function [[SWFEditor.getTagDetail getTagDetail]](int $seqno)
 # header
- * function [[SWFEditor.getHeaderInfo getHeaderInfo]]()
+ * function [[SWFEditor.getHeaderInfo getHeaderInfo]] ()
  * function [[SWFEditor.setHeaderInfo setHeaderInfo]](mixed $header_info)
 
 # tag
@@ -117,6 +117,6 @@ class SWFEditor
 
 # misc
  * function [[SWFEditor.setCompressLevel setCompressLevel]](integer $level)
- * function [[SWFEditor.purgeUselessContents purgeUselessContents]]()
- * function [[SWFEditor.rebuild rebuild]]()
+ * function [[SWFEditor.purgeUselessContents purgeUselessContents]] ()
+ * function [[SWFEditor.rebuild rebuild]] ()
 
