@@ -87,9 +87,10 @@ apachectl stop ; sleep 1 ; apachectl start
  * shape, bitmap uniq 機能 (サイズ削減)
 
 # 資料
- * [SWF]
+
+ * [[SWF]]
 
 # その他
 
- * [Policy]
- * [FAQ]
+ * [[Policy]]
+ * [[FAQ]]
