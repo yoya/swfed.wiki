@@ -1,7 +1,7 @@
 class SWFEditor
 
 # i/o
- * function [[[SWFEditor.input input]](string $swddata)
+ * function [[SWFEditor.input input]](string $swddata)
  * function [[SWFEditor.output output]]()
 
 # dump 
