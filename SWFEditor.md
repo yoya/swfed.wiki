@@ -1,8 +1,8 @@
 class SWFEditor
 
 # i/o
- * function [[input>SWFEditor.input]](string $swddata)
- * function [[output>SWFEditor.output]] ()
+ * function [input](SWFEditor.input)(string $swddata)
+ * function [output](SWFEditor.output)()
 
 # dump 
  * function [[SWFEditor.swfInfo swfInfo]] ()
