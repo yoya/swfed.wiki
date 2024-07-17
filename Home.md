@@ -43,7 +43,7 @@ echo $swf->output();
 
 # API
 
-* class [SWFEditor] メソッド一覧
+* class [[SWFEditor]] メソッド一覧
 
 # デモ
  * http://app.awm.jp/swfed/
