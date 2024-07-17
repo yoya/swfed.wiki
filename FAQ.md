@@ -8,7 +8,7 @@
  * SWF を解析したい
    * swfInfo をお使い下さい。
    * swfed-*.tar.gz に含まれる www を利用するのもお勧めです。こんなのが作れます。 >  
-http://awm.jp/~yoya/php/swfed/
+https://app.awm.jp/swfed/
 
  * 画像を入れ替えたい。
    * replaceBitmapData 又は、replace{JPEG|PNG|GIF}Data をお使い下さい
