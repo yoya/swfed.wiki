@@ -38,7 +38,7 @@ frame_rate=30.0  frame_count=1183
 
 # 参考
 
- * http://svn.sourceforge.jp/svnroot/swfed/trunk/sample/swfdump.php
+ * https://github.com/yoya/swfed/blob/master/sample/swfdump.php
 
 # 備考
 
