@@ -33,7 +33,7 @@ foreach ($swf->getHeeaderInfo() as $key => $value) {
 
 # 参考
 
- * http://svn.sourceforge.jp/svnroot/swfed/trunk/sample/swfgetheaderinfo.php
+ * https://github.com/yoya/swfed/blob/master/sample/swfgetheaderinfo.php
 
 # 関連
 
