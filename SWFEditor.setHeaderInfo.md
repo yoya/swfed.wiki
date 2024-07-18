@@ -36,7 +36,7 @@ echo $swf->output();  // CWS を FWS に変換して出力
 
 # 参考
 
- * http://svn.sourceforge.jp/svnroot/swfed/trunk/sample/swfsetheaderinfo.php
+ * https://github.com/yoya/swfed/blob/master/sample/swfsetheaderinfo.php
 
 # 関連
 
