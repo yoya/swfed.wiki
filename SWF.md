@@ -18,7 +18,7 @@
  * [[SWF/format]]
  * [[SWF/tag]]
 
- * [[SWF/JPEG]]
+ * [[SWF-JPEG]]
 
 # 参考
 

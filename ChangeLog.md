@@ -8,7 +8,8 @@
 
  * エラーの整理 (なるべく PHP 側にエラーを出す、PHP 側で補足出来るエラーは debug モードに閉じ込める)
 　(swfed-1.x とは並行して進める)
- * replaceActionStrings の文字列書き換え対象にボタンアクション内の文字列も追加。
+   * → 2.2 で、swfed.error_output（stderr / warning / none）と SWFEditor::getLastError() を追加
+ * ~~replaceActionStrings の文字列書き換え対象にボタンアクション内の文字列も追加。~~ → 2.2 で対応
  * setFrameRate((float) $rate);
  * setBackgroundColor($red, $green, $blue);
  * deformeShape($shape_id) メソッドの追加。
@@ -18,7 +19,7 @@
 ## 優先度低め or ライフワーク
 
  * JPEG replace 時に strip (不要なセグメント削除)
- * replacePNG の bpp=16 対応。(bpp=8 に落とすだけ)
+ * ~~replacePNG の bpp=16 対応。(bpp=8 に落とすだけ)~~ → 2.2 で対応
  * DefineShape4 の parse に失敗する事のある不具合を修正する。(babyprincess top.swf で発見)
  * getFrameCountInfo(); の実装
     => array('min' =>..., 'max'=>..., 'lcm'=>..., 'list'=>...)
@@ -39,7 +40,9 @@
 ## 研究中
 
  * configure で gif, png 取りこめない場合の警告を分かり易くする (config.m4 で出来る？)
+   * → 2.2 で、見つからない場合は警告を出して、その機能なしでビルドするようにした
  * Windows の公式 PHP や WAMPP で使えるように。(PHP のソース毎 build するのは可能)
+   * → 2.2 で config.w32 を書き直し、CI（php-windows-builder）でビルド・テストしている
  * MP3 入れ替え。(DefineSound の nsampling の算出方法が分からない)
  * フォントの抽出/入れ替え (DefineFont)
 
@@ -58,6 +61,67 @@
  * replaceMovieClip で合成した SWF 同士で重複する depth をずらす処理を入れました。 ＜ sprite 内で depth が正しければ OK のはずなのでボツ。
 
 # リリース履歴
+
+GitHub のリリース: https://github.com/yoya/swfed/releases
+
+## 2.2 (v2_02)
+
+LZMA 圧縮 SWF 対応と、置換・図形・ボタンの不具合修正。
+
+### 対応
+
+ * LZMA 圧縮の SWF（ZWS）の読み書き（liblzma がある場合）
+ * DefineBitsJPEG4 をビットマップとして扱う（置換で DeblockParam を引き継ぐ）
+ * DefineShape4 / DefineMorphShape2 を図形タグとして扱う
+ * 15bit 色（format=4）の DefineBitsLossless の読み込みと PNG 変換
+ * replaceActionStrings() が、ボタンのアクションと、PlaceObject2 / PlaceObject3 の onClipEvent（clipActions）の文字列も置換する
+ * INI swfed.max_uncompressed_size: 圧縮 SWF の展開後サイズの上限 → [[Configuration]]
+ * INI swfed.error_output と SWFEditor::getLastError(): エラーメッセージの出力先を選べる。メッセージを PHP から取れる → [[Errors]]
+ * clone した SWFEditor が、SWF データも複製する（複製元と状態を共有しない）
+ * swfInfo() の出力を PHP の出力バッファに通す（ob_start() で受け取れる）
+ * Windows でビルド・テストできるよう config.w32 を書き直した
+ * PHP 7.2 未満では configure を止める。CI は PHP 7.2・8.0・8.3〜8.5、UBSan、valgrind、Windows（PHP 8.3）
+ * README.md に、要件・ビルド手順・API リファレンスを追加した（日本語版と英語版）
+ * デモ（www/）が、Flash Player なしで Flapp で SWF を表示する → [[Demo]]
+
+### 不具合の修正
+
+ * 壊れた SWF・引数で、クラッシュ・範囲外アクセス・リークする不具合
+   * 途中で切れた SWF の input() を失敗にし、失敗しても既存のタグ・ヘッダを壊さない
+   * SOF の短い JPEG で swfInfo() が範囲外を読む／パレット外の index を持つ GIF・PNG・Lossless を受け付ける／Lossless→PNG 変換の二重解放
+   * replaceTagData() / replaceMovieClip() などが、先頭・末尾のタグで落ちる／入れ子の DefineSprite で深さの二乗のメモリを確保する／失敗経路でリークする
+   * 引数の数や型の誤りを、catch できるエラーにし、戻り値の型・失敗時の戻り値（true を返さない）をそろえた
+ * replaceMovieClip(): CID を付け替えたときに参照側が追従しない／複数のビットマップを使うシェイプの画像／RemoveObject の CharacterId／差し込む SWF のタグを捨てたりルートへ移す／unused_cid_purge
+ * 図形: applyShapeRectFactor() / applyShapeMatrixFactor() が図形をゆがめる、壊す／NewStyles の NumFillBits / NumLineBits
+ * ボタン・ClipActions・DefineEditText: 複数のボタンレコードや BlendMode / FilterList を持つボタン、ClipActions 付きの PlaceObject2 が rebuild() で壊れる／WasStatic / AutoSize の保持
+ * アクション・文字列: 文字列の長さが変わったときの分岐先・関数サイズ／setActionVariables() に 64KB 超の値／Push Data の Float / Double／disasmActionData() の出力／replaceEditString() が同じ変数名の 2 つ目以降を置換しない
+ * 画像: replaceJpegData()（リスタートマーカー付き JPEG・JPEG でないデータ）／getPNGData() の premultiplied alpha／グレースケール・16bit・tRNS 付きの replacePNGData()／replaceBitmapData() の未初期化値／展開後のサイズが足りない Lossless
+ * purgeUselessContents() が、PlaceObject3 / ExportAssets / SymbolClass から参照されるタグを消す
+ * getTagList() の length、getHeaderInfo() の端数、setCompressLevel() の範囲外の値、DefineSound の CID と sound_rate、getTagDetail() のキーの末尾 NUL
+ * ビルド: Homebrew（/opt/homebrew）や macOS SDK の環境、libpng / giflib なしのビルド
+ * デモ（www/）: 反射型 XSS、/tmp 直下のユーザー間共有ディレクトリ、PHP 7 以降で swfimagereplace.php がアップロードを拒否する不具合
+
+## 2.1 (v2_01)
+
+ * giflib 5.1〜6 対応
+ * 壊れた SWF の入力でプロセスが落ちる事のある不具合の修正
+ * focal gradation を正しく read/write/dump しない不具合の修正
+ * CXFORM / CXFORMWITHALPHA の parse 不具合修正
+ * Action, Button, Text タグの文字列処理の不具合修正
+ * DefineBits(画像系)のファジング対策
+ * bitstream の不具合修正。(汎用的なAPIとして扱う場合の不具合なので実害はない)
+ * setHeaderInfo の不具合修正
+ * get〜Data でバイナリを返した後 free せずメモリリークする不具合の修正
+ * 未初期化の SWFEditor 呼び出しで seg.fault する不具合を修正
+
+## 2.0 (v2_00)
+
+ * PHP 8.3 に対応しました。PHP 5 の対応は廃止しました。
+
+## 1.01 (v1_01)
+
+ * getTagDetail が PHP7, 8 で seg.fault する不具合の修正
+ * www/index.php の preg_replace /e が PHP7 で廃止されている。preg_replace_callback を使って改修。
 
 ## 1.00
 
