@@ -1,9 +1,12 @@
- * class [[SWFEditor]] function output() 
+ * class [[SWFEditor]] function output(): string|false
 
 # 説明
 
-SWF バイナリデータを
-SWFEditor クラス中のデータから構築した SWF データを取得します。
+SWFEditor の中の SWF を、バイナリデータとして書き出します。
+
+ファイルの形式はヘッダに従います（`FWS` / `CWS` / `ZWS`）。読み込んだときの形式のままですが、[[SWFEditor.setHeaderInfo]] で変えられます。圧縮には [[SWFEditor.setCompressLevel]] のレベルを使います。ヘッダのファイル長は、計算し直します。
+
+編集していないタグは、読み込んだときのバイト列をそのまま書き出します。編集したタグだけを、解析済みのデータから組み立て直します。
 
 # 引数
 
@@ -11,21 +14,41 @@ SWFEditor クラス中のデータから構築した SWF データを取得し�
 
 # 戻り値
 
- * string $swfdata (SWFバイナリデータ、エラー時は FALSE が返ります)
+ * string: SWF のバイナリデータ
+ * `false`: 何も読み込んでいない / 圧縮に失敗した / liblzma なしのビルドで `ZWS` を書こうとした
 
 # 使用例
 
-```php:
+```php
 <?php
-$swfdata = file_get_contents("test.swf");
-
 $swf = new SWFEditor();
-$swf->input($swfdata);
-// (やりたい事) //
-header('Content-type: application/x-shockwave-flash');
-echo $swf->output();
+$swf->input(file_get_contents('negimiku.swf'));
+$swf->replaceJpegData(1, file_get_contents('5.jpg'));
+$data = $swf->output();
+echo substr($data, 0, 3), " ", strlen($data), " bytes\n";
+// Web で返すなら:
+// header('Content-Type: application/x-shockwave-flash');
+// echo $data;
+
+$empty = new SWFEditor();
+var_dump($empty->output());
 ```
+
+# 実行結果
+
+```
+FWS 79399 bytes
+bool(false)
+```
+
+# 備考
+
+ * 何度でも呼べます。呼んでも SWFEditor の中身は変わりません。
+ * 何も編集していなくても、出力が入力とバイト単位で一致するとは限りません（v2.2 では、短いタグの long 形式のヘッダが short 形式に書き直されます。issue #158）。
 
 # 関連
 
  * [[SWFEditor.input]]
+ * [[SWFEditor.setHeaderInfo]]
+ * [[SWFEditor.setCompressLevel]]
+ * [[SWFEditor.rebuild]]
