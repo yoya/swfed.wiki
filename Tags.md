@@ -1,6 +1,6 @@
 # タグごとの対応状況
 
-SWF のタグを、swfed がどう扱うかの一覧です（v2.2）。番号は、タグの種類を表す番号（[[SWFEditor.getTagList]] の `code`）です。
+SWF のタグを、swfed がどう扱うかの一覧です（v2.3）。番号は、タグの種類を表す番号（[[SWFEditor.getTagList]] の `code`）です。
 
 どのタグも、swfed が触らなければ、読み込んだときのバイト列のまま出力されます。swfed が知らない種類のタグ（ActionScript 3 の DoABC、動画、新しいフォントのタグなど）も、そのまま通ります。
 
@@ -56,7 +56,7 @@ SWF のタグを、swfed がどう扱うかの一覧です（v2.2）。番号は
 
 0 End、1 ShowFrame、9 SetBackgroundColor、18 SoundStreamHead、19 SoundStreamBlock、24 Protect、28 RemoveObject2、43 FrameLabel、69 FileAttributes、777 Reflex
 
-上の 2 つの表のタグにも名前が付きますが、次のものは v2.2 では名前が付きません: DefineButtonCxform (23)、DefineVideoStream (60)、VideoFrame (61)、DefineFontInfo2 (62)、PlaceObject3 (70)、SymbolClass (76)、DefineScalingGrid (78)、DefineBinaryData (87)、DefineFont4 (91)。ExportAssets (56) は `Export` という名前で出ます。
+上の 2 つの表のタグにも名前が付きますが、次のものは v2.3 では名前が付きません: DefineButtonCxform (23)、DefineVideoStream (60)、VideoFrame (61)、DefineFontInfo2 (62)、PlaceObject3 (70)、SymbolClass (76)、DefineScalingGrid (78)、DefineBinaryData (87)、DefineFont4 (91)。ExportAssets (56) は `Export` という名前で出ます。
 
 名前の付かないタグは、`tagName` のキーが無く、swfInfo では `Unknown` と表示されます。
 

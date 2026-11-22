@@ -17,7 +17,7 @@
 # 戻り値
 
  * bool: 成功すると `true`
- * `false`（何も変更しません）: その ID の DefineShape / 2 / 3 / 4 が無い / 拡大した線が、1 本の線として表せる長さ（±65535 twip）を超える
+ * `false`（何も変更しません）: その ID の DefineShape / 2 / 3 / 4 が無い / 拡大した線が、1 本の線として表せる長さ（±65535 twip）を超える / 結果が SWF の値の範囲（31 ビット）に収まらない。倍率が有限の数でない場合と、移動量が ±53687091 ピクセルを超える場合は、`E_WARNING` も出します
 
 # 使用例
 
@@ -48,7 +48,6 @@ bool(false)
 
  * ビットマップを入れ替えるときに、輪郭を新しい画像の大きさに合わせるなら、[[SWFEditor.setShapeAdjustMode]] の `SHAPE_BITMAP_RECT_RESIZE` が使えます。
  * DefineMorphShape / 2 は対象外です（`false`）。
- * v2.2 では、倍率や移動量が大きすぎる場合の検査が不十分です（issue #153）。
  * コマンドラインのサンプル: `sample/swfapplyshaperect.php`
 
 # 関連

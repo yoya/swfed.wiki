@@ -64,6 +64,43 @@
 
 GitHub のリリース: https://github.com/yoya/swfed/releases
 
+## 2.3 (v2_03)
+
+信頼できない入力への対策と、失敗の扱いの修正。2.2 の再レビューで見つかった問題（issue #144〜#160、#178〜#181）を直しました。新しい機能はありません。
+
+### 動作が変わる点
+
+ * 展開後の大きさが memory_limit を超える画像（DefineBitsLossless / 2、DefineBitsJPEG3 / 4 のアルファ、PNG、GIF）を拒否する。今までどおり無制限にするには swfed.max_uncompressed_size=-1 → [[Configuration]]
+ * output() が、読み込んだタグのヘッダの形式（long / short）を保つ。無編集の出力が入力とバイト単位で一致するようになった（短いタグ 1 個につき 4 バイト増える）。出力の md5 などに依存している場合は注意 → [[SWFEditor.output]]
+ * 壊れたタグを含むスプライトは、getTagDetail() / rebuild() が false になり、読み込んだときのデータのまま出力される
+ * 使用中のタグに解析できないものがあると、purgeUselessContents() は何も消さずに false を返す（replaceMovieClip() の unused_cid_purge も同じ） → [[SWFEditor.purgeUselessContents]]
+ * DefineBitsJPEG3 / 4 のアルファが展開できないと、rebuild() などが失敗する（今までは成功してアルファが消えていた）
+ * replaceEditString() / getEditString() は、名前の全体が 10 進の数字のときだけ CID として比べる → [[SWFEditor.getEditString]]
+ * CI は、master への push と PR で走る（PR の無いブランチへの push では走らない）
+
+### 信頼できない入力への対策
+
+ * DefineBitsLossless（format 5）の展開後のデータが足りないと、未初期化のヒープが getPNGData() / output() に出る
+ * setActionVariables() / replaceActionStrings() の値の NUL より後ろが、別の Push の値として書き込まれる（値は最初の NUL で切れるようにした）
+ * 画像の展開・変換で確保するメモリに上限がない（小さい入力で数 GB）
+ * JPEG のセグメント数の 2 乗の時間がかかる
+ * png_size() の計算が符号付き整数であふれる／JPEG のスキャンデータが末尾の 0xFF 1 バイトだけだと、セグメントの長さが -1 になる／シェイプのエッジの座標の累積が int の範囲を超える
+
+### 不具合の修正
+
+ * replaceMovieClip() のあと、そのスプライトに removeTag($i, $j) をすると、それより前のタグも消える
+ * 書き出せないタグが長さ 0 のタグとして出力され、output() が成功する
+ * replaceActionStrings(): 失敗したあと、アクションの中に途中まで置換した状態が残る／スプライト内の失敗が true になる
+ * スプライト内の壊れたタグ以降が黙って捨てられる
+ * applyShapeRectFactor() / applyShapeMatrixFactor() が、範囲外の値で成功を返して壊れた値を書く
+ * replaceBitmapData() の条件に色を指定しても、サイズが合う JPEG が一致する
+ * 解析できないシェイプ・スプライト・配置タグがあると、purgeUselessContents() が使用中のビットマップやシェイプを消す
+ * シェイプの NewStyles などの書き出しの失敗が無視され、壊れたシェイプが出力される
+ * replaceBitmapData() の警告文、swfInfo() の ClipDepth の表示（clip_depth=）
+ * README（日本語・英語）を実装に合わせた
+
+回帰テストを追加し、src/tests は 109 件から 132 件になった。
+
 ## 2.2 (v2_02)
 
 LZMA 圧縮 SWF 対応と、置換・図形・ボタンの不具合修正。

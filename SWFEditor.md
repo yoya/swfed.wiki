@@ -2,7 +2,7 @@ class SWFEditor
 
 swfed が提供する、ただ 1 つのクラスです。メソッド名をクリックすると、説明のページに移ります。
 
-各ページの「使用例」は、実際に動かして確かめたものです（「実行結果」は、v2.2 での出力です）。使っているファイル（`negimiku.swf`、`colorformat.swf`、`textvar.swf`、`saitama.swf`、`5.jpg`、`negimiku001.png`、`inasahama.gif`）は、リポジトリの `src/tests/` にあります。
+各ページの「使用例」は、実際に動かして確かめたものです（「実行結果」は、v2.3 での出力です。[[SWFEditor.getSoundData]] と [[SWFEditor.replaceMLDData]] は v2.2 での出力です）。使っているファイル（`negimiku.swf`、`colorformat.swf`、`textvar.swf`、`saitama.swf`、`5.jpg`、`negimiku001.png`、`inasahama.gif`）は、リポジトリの `src/tests/` にあります。
 
 先に [[Basics]] を読むと、引数の「タグインデックス」と「キャラクター ID」の違いが分かります。
 

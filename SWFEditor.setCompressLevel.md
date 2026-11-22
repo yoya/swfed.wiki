@@ -34,9 +34,9 @@ foreach (array(1, -1, 9) as $level) {
 # 実行結果
 
 ```
-level 1: 70579 bytes
-level -1: 70529 bytes
-level 9: 70525 bytes
+level 1: 70602 bytes
+level -1: 70550 bytes
+level 9: 70547 bytes
 ```
 
 # 備考

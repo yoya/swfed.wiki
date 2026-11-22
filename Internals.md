@@ -1,6 +1,6 @@
 # 内部のしくみ
 
-swfed のソースコードを読む・直す人のための説明です（v2.2）。使うだけなら、読む必要はありません。
+swfed のソースコードを読む・直す人のための説明です（v2.3）。使うだけなら、読む必要はありません。
 
 ## 全体の構成
 
@@ -154,7 +154,7 @@ typedef struct swf_tag_ {
 
 ## テストと CI
 
- * `src/tests/*.phpt`（v2.2 で 109 個）。`make test` で実行します。
+ * `src/tests/*.phpt`（v2.3 で 132 個）。`make test` で実行します。
  * GitHub Actions（`.github/workflows/ci.yml`）: `.docker/` の Dockerfile で、PHP 7.2 / 8.0 / 8.3 / 8.4 / 8.5、UBSan、valgrind。
  * `.github/workflows/windows.yml`: Windows の PHP 8.3（NTS / TS）。
 

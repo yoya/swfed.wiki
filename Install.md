@@ -52,7 +52,7 @@ $ php --ri swfed
 swfed
 
 SWF Editor support => enabled
-SWF Editor version => 2.2
+SWF Editor version => 2.3
 SWF Editor PNG support => yes
 SWF Editor GIF support => yes
 SWF Editor LZMA (ZWS) support => yes
@@ -121,7 +121,7 @@ docker run --rm swfed
 
 ## テスト
 
-`make test` で、`src/tests/*.phpt`（v2.2 で 109 個）を実行します。テストは、各メソッドの使い方の例にもなっています。
+`make test` で、`src/tests/*.phpt`（v2.3 で 132 個）を実行します。テストは、各メソッドの使い方の例にもなっています。
 
 ## 関連
 

@@ -30,7 +30,7 @@ var_dump($swf->getShapeData(1));               // 1 はビットマップ
 # 実行結果
 
 ```
-55 bytes, code=2
+59 bytes, code=2
 bool(true)
 bool(false)
 ```

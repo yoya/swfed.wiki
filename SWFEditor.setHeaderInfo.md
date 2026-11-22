@@ -46,9 +46,9 @@ echo $info['x_max'], "x", $info['y_max'], "\n";
 # 実行結果
 
 ```
-71446 bytes (FWS)
+71470 bytes (FWS)
 bool(true)
-CWS 70529 bytes
+CWS 70550 bytes
 480x320
 ```
 

@@ -19,6 +19,7 @@
 
  * bool: 成功すると `true`
  * `false`: その ID の DefineShape / 2 / 3 / 4 が無い（DefineMorphShape / 2 は対象外）
+ * `false`（何も変更しません）: 結果が SWF の値の範囲（31 ビット）に収まらない。倍率や回転が有限の数でない場合と、移動量が ±53687091 ピクセルを超える場合は、`E_WARNING` も出します
 
 # 使用例
 
@@ -45,7 +46,6 @@ bool(false)
 
  * ビットマップを入れ替えるときに、塗りの倍率を自動で合わせるなら、[[SWFEditor.setShapeAdjustMode]] の `SHAPE_BITMAP_MATRIX_RESCALE` が使えます。
  * 単色の塗りには、何もしません。
- * v2.2 では、倍率や移動量が大きすぎる場合の検査がありません（issue #153）。常識的な範囲の値を渡してください。
  * コマンドラインのサンプル: `sample/swfapplyshapematrix.php`
 
 # 関連

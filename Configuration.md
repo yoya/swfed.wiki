@@ -33,7 +33,7 @@ swfed.error_output = warning
 
 ## swfed.max_uncompressed_size
 
-圧縮された SWF（`CWS` / `ZWS`）を読み込むときの、展開後のサイズの上限（バイト）です。
+圧縮された SWF（`CWS` / `ZWS`）や、タグの中の画像・渡された画像を展開するときの、展開後のサイズの上限（バイト）です。
 
 swfed は、メモリを C の `malloc()` で確保します。PHP の `memory_limit` では制限されません。圧縮された SWF は、ヘッダに「展開後のサイズ」を持っていて、小さなファイルでも、大きなサイズを名乗れます。この設定は、それを読み込む前に止めるためのものです。
 
@@ -49,28 +49,27 @@ swfed は、メモリを C の `malloc()` で確保します。PHP の `memory_l
 <?php
 ini_set('swfed.max_uncompressed_size', '32K');
 $swf = new SWFEditor();
-var_dump($swf->input($compressed_swf));   // 展開後が 71446 バイトの CWS
+var_dump($swf->input($compressed_swf));   // 展開後が 71470 バイトの CWS
 ```
 
 ```
-Warning: SWFEditor::input(): SWF file_length(71446) exceeds the limit(32768) of swfed.max_uncompressed_size in ...
+Warning: SWFEditor::input(): SWF file_length(71470) exceeds the limit(32768) of swfed.max_uncompressed_size in ...
 bool(false)
 ```
 
  * 非圧縮の SWF（`FWS`）は、対象外です（入力そのものの大きさで決まるため）。
- * この上限がかかるのは、SWF 全体の展開だけです。
+ * v2.3 から、次の展開にも上限がかかります。v2.2 までは、SWF 全体の展開だけでした。
+   * DefineBitsLossless / 2 の画像データと、DefineBitsJPEG3 / 4 のアルファの展開。超えると、そのタグの解析が失敗します
+   * [[SWFEditor.replacePNGData]] / [[SWFEditor.replaceGIFData]] / [[SWFEditor.replaceBitmapData]] に渡した PNG / GIF のデコード後の大きさ（GIF は、論理画面と全フレームの合計）。超えると `false` を返します
+ * 既定では、展開後の大きさが `memory_limit` を超える画像を扱えません。v2.2 までと同じく無制限にするには、`-1` にします。
 
 ## 信頼できない入力を扱うとき
 
-利用者がアップロードした SWF や画像を swfed に渡す場合は、次の点に注意してください。v2.2 では、上の設定だけでは防げないものがあります（issue #144〜#147）。
+利用者がアップロードした SWF や画像を swfed に渡す場合は、次の点に注意してください。v2.2 以前を使っている場合は、v2.3 に上げてください（展開のメモリの上限、JPEG の処理時間、NUL を含む値などを直しています。issue #144〜#147、#156、#157、#181）。
 
- * **メモリ**: タグの中の画像（DefineBitsLossless、DefineBitsJPEG3 のアルファ）の展開と、PNG / GIF の変換には、上限がありません。小さなファイルが、数 GB のメモリを使うことがあります（#146）。アップロードのサイズを制限するだけでは防げないので、プロセスのメモリを OS の側で制限する（`ulimit -v`、コンテナのメモリ上限、php-fpm の `rlimit` など）ことをおすすめします。
- * **時間**: セグメントの多い JPEG で、処理時間が長くなることがあります（#147）。`max_execution_time` は、拡張モジュールの中の処理を止められません。
- * **ActionScript に渡す値**: [[SWFEditor.setActionVariables]] と [[SWFEditor.replaceActionStrings]] の値からは、NUL バイトを取り除いてください（#145）。
-
-    ```php
-    $value = str_replace("\0", '', $user_input);
-    ```
+ * **メモリ**: `swfed.max_uncompressed_size` を、扱う画像に見合った大きさにしてください。この設定がかからない処理もあるので、プロセスのメモリを OS の側でも制限する（`ulimit -v`、コンテナのメモリ上限、php-fpm の `rlimit` など）ことをおすすめします。
+ * **時間**: `max_execution_time` は、拡張モジュールの中の処理を止められません。
+ * **ActionScript に渡す値**: [[SWFEditor.setActionVariables]] と [[SWFEditor.replaceActionStrings]] の値は、最初の NUL バイトで切れます。
 
  * **出力する場所**: 利用者の SWF を、自分のサイトと同じドメインから配信すると、その SWF の中のスクリプトが、サイトの権限で動くことがあります。別のドメインから配信するのが安全です。
 

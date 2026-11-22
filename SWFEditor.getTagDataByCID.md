@@ -28,7 +28,7 @@ var_dump($swf->getTagDataByCID(100));
 # 実行結果
 
 ```
-61 bytes, code=39
+65 bytes, code=39
 bool(true)
 bool(false)
 ```
